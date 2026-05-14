@@ -41,8 +41,26 @@ This allows for immediate implementation on current NVIDIA/AMD hardware using st
 
 ---
 
-## 🧪 Proof of Concept (PoC)
-Included in this repository is a Python simulation (`poc_simulation.py`) demonstrating how the "Phase" mechanism successfully reduces hallucination confidence compared to traditional real-valued summation.
+## 🧪 Proof of Concept & Technical Implementation
+
+This repository now includes a full suite of Proof of Concept (PoC) tools to demonstrate the validity of the CVNN architecture:
+
+### 1. `visualizer.py`
+Generates a visual representation of **Destructive Interference**. It shows how a "Fact" and a "Contradiction" in the complex latent space naturally cancel each other out, triggering the model's "Doubt Mechanism" instead of producing a hallucination.
+
+### 2. `benchmark.py`
+A PyTorch implementation comparing traditional Real-Valued Linear Layers with **Complex-Valued Layers** using Real-Equivalent Block Matrices. This proves that the architecture is compatible with current GPU hardware (NVIDIA/AMD) without specialized complex-number chips.
+
+### 3. `complex_attention.py`
+A mini-implementation of a **Complex Self-Attention Block**. This demonstrates how the core component of modern Transformers (like GPT-4 or DeepSeek) can be transitioned to the complex domain to preserve "Direction of Doubt" during computation.
+
+---
+
+## 📈 Expected Results
+By implementing these changes, we anticipate:
+- **Compute Efficiency:** 2x information density per parameter.
+- **Hallucination Suppression:** Native uncertainty quantification via phase cancellation.
+- **Hardware Compatibility:** Zero-latency overhead on current GPUs via block matrix arithmetic.
 
 ## 📄 License
 This work is shared under the [MIT License](LICENSE). It is intended for the advancement of the global AI research community.
